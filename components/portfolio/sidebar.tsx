@@ -94,7 +94,7 @@ export function Sidebar() {
       {/* Tablet/desktop: sticky sidebar panel */}
       <aside className="hidden border-r border-[#E5E5E5] bg-white md:sticky md:top-0 md:flex md:h-screen md:w-[230px] md:shrink-0 md:flex-col md:overflow-y-auto lg:w-[270px]">
         <div className="flex items-center justify-between border-b border-[#E5E5E5] px-6 py-3 lg:px-8">
-          <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#888888]">Language</span>
+          <span className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#888888]">{lang === "ID" ? "Bahasa" : "Language"}</span>
           <LangSwitch />
         </div>
         <div className="p-6 lg:p-8">
@@ -109,7 +109,7 @@ export function Sidebar() {
             />
           </div>
           <h1 className="mt-5 text-xl font-medium tracking-tight text-[#111111]">{profile.name}</h1>
-          <p className="mt-1 whitespace-pre-line text-[13px] leading-5 text-[#666666]">{profile.role[lang]}</p>
+          <p className="mt-1 text-[13px] leading-5 text-[#666666]">{profile.role[lang]}</p>
         </div>
         <nav aria-label="Primary" className="border-t border-[#E5E5E5] px-6 py-6 lg:px-8">
           {nav}

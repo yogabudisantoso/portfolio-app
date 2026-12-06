@@ -3,6 +3,7 @@ import {
   Contact,
   Experience,
   Hero,
+  Hki,
   Projects,
   Research,
   Skills,
@@ -16,6 +17,7 @@ export default function PortfolioLayout() {
         <Hero />
         <Projects />
         <Research />
+        <Hki />
         <Experience />
         <Skills />
         <Contact />

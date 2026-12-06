@@ -7,14 +7,16 @@ import { Github } from "@/components/icons/github";
 import { Linkedin } from "@/components/icons/linkedin";
 import {
   copy,
+  copyrights,
   experience,
   expertiseTags,
-  navItems,
+  navLabel,
   profile,
   projects,
   publications,
   research,
   skills,
+  tx,
 } from "@/lib/portfolio-data";
 import { Reveal } from "./reveal";
 import { ContactForm } from "./contact-form";
@@ -81,8 +83,8 @@ export function Hero() {
         </div>
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Expertise">
           {expertiseTags.map((tag) => (
-            <li key={tag} className="rounded-md border border-[#111111] px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[#111111]">
-              {tag}
+            <li key={tx(tag, "US")} className="rounded-md border border-[#111111] px-2.5 py-1 text-[11px] font-medium uppercase tracking-wider text-[#111111]">
+              {tx(tag, lang)}
             </li>
           ))}
         </ul>
@@ -94,7 +96,7 @@ export function Hero() {
 export function Projects() {
   const { language: lang } = useLanguage();
   return (
-    <Section id="projects" title={navItems[1].label[lang]}>
+    <Section id="projects" title={navLabel("projects", lang)}>
       <div>
         {projects.map((p) => (
           <article key={p.title} className={`${row} flex flex-col gap-4 sm:flex-row sm:gap-7`}>
@@ -108,7 +110,7 @@ export function Projects() {
               />
             </div>
             <div className="min-w-0 flex-1">
-              <p className={label}>{p.stack.join(" · ")}</p>
+              <p className={label}>{p.stack.map((x) => tx(x, lang)).join(" · ")}</p>
               <h3 className="mt-1.5 text-lg font-medium leading-snug tracking-tight text-[#111111]">{p.title}</h3>
               <p className="mt-1.5 text-sm leading-6 text-[#666666]">{p.description[lang]}</p>
               {p.demo && (
@@ -132,23 +134,24 @@ export function Projects() {
 export function Research() {
   const { language: lang } = useLanguage();
   return (
-    <Section id="research" title={navItems[2].label[lang]}>
+    <Section id="research" title={navLabel("research", lang)}>
       <article className={row}>
         <p className={label}>{research.status[lang]}</p>
         <h3 className="mt-1.5 text-lg font-medium leading-snug tracking-tight text-[#111111]">{research.title[lang]}</h3>
         <p className="mt-1.5 text-sm leading-6 text-[#666666]">{research.abstract[lang]}</p>
-        <p className="mt-2 text-xs text-[#888888]">{research.tags.join(" · ")}</p>
-        <div className="mt-3 flex flex-wrap gap-4">
+        <p className="mt-2 text-xs text-[#888888]">{research.tags.map((x) => tx(x, lang)).join(" · ")}</p>
+        {research.links.length > 0 && <div className="mt-3 flex flex-wrap gap-4">
           {research.links.map((l) => (
             <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className={link}>
               <FileText className="size-3.5" /> {l.label[lang]}
             </a>
           ))}
-        </div>
+        </div>}
       </article>
+      <h3 className="mb-2 mt-4 text-[13px] font-medium text-[#111111]">{copy.researchPapers[lang]}</h3>
       {publications.map((p) => (
         <article key={p.href} className={row}>
-          <p className={label}>{copy.publication[lang]}</p>
+          <p className={label}>{copy.paper[lang]}</p>
           <h3 className="mt-1.5 text-base font-medium leading-snug text-[#111111]">{p.title[lang]}</h3>
           <div className="mt-3">
             <a href={p.href} target="_blank" rel="noopener noreferrer" className={link}>
@@ -161,10 +164,30 @@ export function Research() {
   );
 }
 
+export function Hki() {
+  const { language: lang } = useLanguage();
+  return (
+    <Section id="hki" title={navLabel("hki", lang)}>
+      <p className="mb-6 text-[15px] leading-7 text-[#444444]">{copy.hkiIntro[lang]}</p>
+      {copyrights.map((c) => (
+        <article key={c.file} className={row}>
+          <p className={label}>{copy.copyright[lang]}</p>
+          <h3 className="mt-1.5 text-base font-medium leading-snug text-[#111111]">{c.title[lang]}</h3>
+          <div className="mt-3">
+            <a href={c.file} target="_blank" rel="noopener noreferrer" className={link}>
+              <FileText className="size-3.5" /> {copy.openDoc[lang]}
+            </a>
+          </div>
+        </article>
+      ))}
+    </Section>
+  );
+}
+
 export function Experience() {
   const { language: lang } = useLanguage();
   return (
-    <Section id="experience" title={navItems[3].label[lang]}>
+    <Section id="experience" title={navLabel("experience", lang)}>
       <ol>
         {experience.map((e) => (
           <li key={`${e.org}-${e.period.US}`} className={`${row} grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-7`}>
@@ -185,12 +208,12 @@ export function Experience() {
 export function Skills() {
   const { language: lang } = useLanguage();
   return (
-    <Section id="skills" title={navItems[4].label[lang]}>
+    <Section id="skills" title={navLabel("skills", lang)}>
       <dl>
         {skills.map((g) => (
           <div key={g.group.US} className={`${row} grid gap-1 sm:grid-cols-[150px_1fr] sm:gap-7`}>
             <dt className="text-[15px] font-medium text-[#111111]">{g.group[lang]}</dt>
-            <dd className="text-sm leading-6 text-[#666666]">{g.items.join(" · ")}</dd>
+            <dd className="text-sm leading-6 text-[#666666]">{g.items.map((x) => tx(x, lang)).join(" · ")}</dd>
           </div>
         ))}
       </dl>
@@ -201,7 +224,7 @@ export function Skills() {
 export function Contact() {
   const { language: lang } = useLanguage();
   return (
-    <Section id="contact" title={navItems[5].label[lang]}>
+    <Section id="contact" title={navLabel("contact", lang)}>
       <p className="text-[15px] leading-7 text-[#444444]">
         {copy.contactIntro[lang]}
       </p>
