@@ -80,11 +80,6 @@ export const copy = {
     ID: "Tertarik berkolaborasi riset atau pekerjaan backend? Kirim pesan atau hubungi langsung.",
   } as L,
   emailMe: { US: "Email me", ID: "Kirim email" } as L,
-  formName: { US: "Name", ID: "Nama" } as L,
-  formEmail: { US: "Email", ID: "Email" } as L,
-  formMessage: { US: "Message", ID: "Pesan" } as L,
-  formSend: { US: "Send message", ID: "Kirim pesan" } as L,
-  formSubject: { US: "Portfolio message from", ID: "Pesan dari portofolio:" } as L,
 };
 
 export const projects = [

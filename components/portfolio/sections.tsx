@@ -19,7 +19,6 @@ import {
   tx,
 } from "@/lib/portfolio-data";
 import { Reveal } from "./reveal";
-import { ContactForm } from "./contact-form";
 
 function Rich({ text }: { text: string }) {
   return (
@@ -236,7 +235,6 @@ export function Contact() {
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={btn}><Linkedin className="size-4" /> LinkedIn</a>
         <a href={profile.cv} target="_blank" rel="noopener noreferrer" className={btn}><FileText className="size-4" /> CV</a>
       </div>
-      <ContactForm />
     </Section>
   );
 }
