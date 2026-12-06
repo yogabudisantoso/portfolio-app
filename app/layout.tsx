@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
-import { Poppins, Noto_Serif, JetBrains_Mono } from "next/font/google";
+import { Inter, Noto_Serif, JetBrains_Mono } from "next/font/google";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import "./globals.css";
 
-const fontSans = Poppins({
+const fontSans = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
+  display: "swap",
   variable: "--font-sans",
 });
 
@@ -20,8 +20,9 @@ const fontMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio",
-  description: "My Personal Portfolio",
+  title: "Yoga Budi Santoso — AI Researcher & Software Engineer",
+  description:
+    "AI researcher and Master's student working on AI-supported Dewey Decimal Classification with LLMs and information retrieval.",
 };
 
 import { AgentationWrapper } from "@/components/AgentationWrapper";
@@ -42,8 +43,8 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <LanguageProvider>
